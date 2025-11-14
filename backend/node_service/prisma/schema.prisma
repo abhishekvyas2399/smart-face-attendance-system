@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model organization{
+  id Int @id @default(autoincrement())
+  name  String
+  email String @unique
+  password  String
+  createdAt DateTime @default(now())
+  user user[]
+  AttendanceRecord AttendanceRecord[]
+}
+
+model user{
+  id Int @id @default(autoincrement())
+  name  String
+  rollNumber String @unique
+  email String @unique
+  userClass String
+  embeddingCreated Boolean @default(false) // tell that python has created its .npy or not
+  createdAt DateTime @default(now())
+
+  organizationId Int
+  organization organization @relation(fields: [organizationId] , references: [id])
+
+  attendence AttendanceRecord[]
+}
+
+model AttendanceRecord{
+  id        Int      @id @default(autoincrement())
+  date DateTime
+  createdAt DateTime @default(now())
+  status    attendenceStatus
+  confidence Float // store match confidence from python
+
+  userId    Int
+  user user @relation(fields: [userId], references: [id])
+
+  organizationId Int
+  organization organization @relation(fields: [organizationId] , references: [id])
+
+  @@unique([userId, date]) // Ensures one record per user per day
+  @@index([userId]) // create a database index on the column studentId . makes queries faster when you often search, filter, or sort by it .
+}
+
+enum attendenceStatus{
+  PRESENT
+  ABSCENT
+}

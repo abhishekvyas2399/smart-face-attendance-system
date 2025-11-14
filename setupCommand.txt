@@ -1,0 +1,7 @@
+extra setup command other than normal frontend and backend that i already know
+
+npm install @tensorflow-models/pose-detection @tensorflow/tfjs
+// coco-ssd model for 60 object and have 90MB size so website load 90MB then start it so use pose detection model that made only for
+human detection and its very accurate for human and it made by google
+
+// instead i used task-vision face detection library

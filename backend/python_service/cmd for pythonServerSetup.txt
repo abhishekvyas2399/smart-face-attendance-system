@@ -1,0 +1,29 @@
+rm -rf ~/.venvs/face-server
+
+brew install python@3.10
+
+brew link python@3.10
+
+python3.10 --version # brew gave me (Python 3.10.19)
+
+python3.10 -m venv ~/.venvs/face-server
+source ~/.venvs/face-server/bin/activate
+
+pip install --upgrade pip wheel setuptools
+
+brew install cmake
+
+pip install dlib==19.24.2
+pip install face_recognition==1.3.0
+pip install opencv-python==4.8.1.78
+pip install fastapi==0.95.2
+pip install uvicorn==0.22.0
+pip install python-multipart
+
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+
+
+for run python server:- run given below 2 cmd
+source ~/.venvs/face-server/bin/activate
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
