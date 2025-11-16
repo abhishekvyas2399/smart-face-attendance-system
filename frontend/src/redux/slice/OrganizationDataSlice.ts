@@ -45,15 +45,14 @@ export const verifyOrganization=createAsyncThunk<any,string,{rejectValue:string}
 })
 
 
-type Organization={
+type organization={
     name:string,
     email:string,
-    role:string
 }
 
 type response={
     message:string,
-    Organization:Organization,
+    organization:organization,
     token:string
 }
 
@@ -64,7 +63,7 @@ type OrganizationInfostate={
 }
 
 const OrganizationInfoInitialState:OrganizationInfostate={
-    OrganizationInfo:{message:"",Organization:{name:"",email:"",role:""},token:""},
+    OrganizationInfo:{message:"",organization:{name:"",email:""},token:""},
     loading:false,
     error:""
 }

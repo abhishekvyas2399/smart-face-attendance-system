@@ -96,35 +96,26 @@ const AtttendenceByFaceFrame: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 ">
-      <h1 className="text-2xl font-semibold mb-4"> See here to mark attendence</h1>
+    <div className="flex flex-col items-center justify-center bg-gray-100 ">
+      <h1 className="text-2xl font-semibold m-2"> See here to mark attendence</h1>
 
-      <div className="relative">
+      <div className="relative w-[540px] h-[380px] overflow-hidden rounded-lg border shadow-md">
         <video
           ref={videoRef}
           autoPlay
           playsInline
           muted
-          className="rounded-lg border shadow-md"
+          className="absolute inset-0 object-cover w-full h-full"
           width={540}
           height={380}
         />
         <canvas
           ref={canvasRef}
-          className="absolute top-0 left-0"
+          className="absolute inset-0  w-full h-full "
           width={540}
           height={380}
         />
       </div>
-
-      {/* <div className="mt-6 text-center">
-        <h3 className="font-medium text-gray-700 mb-2">Cropped Face</h3>
-        <img
-          ref={faceImgRef}
-          alt="face"
-          className="rounded-lg border shadow-md w-40 h-40 object-cover"
-        />
-      </div> */}
     </div>
   );
 };

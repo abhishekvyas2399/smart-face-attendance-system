@@ -3,14 +3,14 @@ import { registerorganizationService ,loginorganizationService} from "../service
 import { Prisma } from "../generated/prisma/client";
 import { authRequest } from "../middlewares/authentication.middleware";
 
-// use database service to register user and if register succesful send user data, token and success message
+// use database service to register organization and if register succesful send organization data, token and success message
 // if fail check if the failure is unique constraint then give that message otherwise give message server error with status code
 export const register=async(req:Request,res:Response)=>{
     try{
         const {name,email,password}=req.body;
         const {organization,token}=await registerorganizationService(name,email,password);
         return res.status(201).json({message:"organization created succesfully...",
-            user:{name:organization.name,email:organization.email},token
+            organization:{name:organization.name,email:organization.email},token
         });
     }catch(err:any){
         // code "P2002" means error because of @unique constraint fail
@@ -21,14 +21,14 @@ export const register=async(req:Request,res:Response)=>{
     }
 }
 
-// use database to see do this user exist and password correct if yes then give jwt to that user
+// use database to see do this organization exist and password correct if yes then give jwt to that organization
 // else give him error in json message
 export const login=async(req:Request,res:Response)=>{
     try{
         const {email,password}=req.body;
         const {organization,token}=await loginorganizationService(email,password);
         return res.status(200).json({message:"organization login succesfully...",
-            user:{name:organization.name,email:organization.email},token
+            organization:{name:organization.name,email:organization.email},token
         });
     }catch(err:any){
         if(err.name==="appError")
@@ -38,11 +38,11 @@ export const login=async(req:Request,res:Response)=>{
     }
 }
 
-export const getUserData=async(req:authRequest,res:Response)=>{
+export const getorganizationData=async(req:authRequest,res:Response)=>{
     try{
         const organization=req.organization;
         return res.status(200).json({message:"organization verify succesfully...",
-            user:{name:organization.name,email:organization.email,role:organization.role},
+            organization:{name:organization.name,email:organization.email,role:organization.role},
             token:req.headers.authorization?.split(' ')[1]
         });
     }catch(err:any){

@@ -16,23 +16,23 @@ const OrgAttendancePage: React.FC = () => {
   const users = useSelector( (state: ReduxStoreType) => state.userAttendence.data || []) as UserType[];
 
   return (
-    <div className="m-5 p-8 rounded-2xl w-full min-h-screen bg-gradient-to-br from-[#fbdfca] via-[#f1a697] to-[#b95b45] text-gray-800 ">
-      <h1 className="text-3xl font-semibold mb-6 tracking-wide">
+    <div className="w-full max-w-6xl bg-white/40 backdrop-blur-md p-6 rounded-2xl shadow-lg z-40">
+      <h1 className="text-2xl font-semibold mb-4 text-white">
         Organization Attendance Overview
       </h1>
 
       {/* Table Container */}
-      <div className="w-full overflow-x-auto  rounded-xl shadow-lg border ">
-        <table className="w-full border-collapse">
-          <thead>
+      <div className="overflow-x-auto ">
+        <table className="w-full text-left bg-white rounded-xl overflow-hidden">
+          <thead className="bg-[#b95b45] text-white">
             <tr>
-              <th className="p-4 text-left text-sm font-medium ">#</th>
-              <th className="p-4 text-left text-sm font-medium ">Name</th>
-              <th className="p-4 text-left text-sm font-medium ">Roll Number</th>
-              <th className="p-4 text-left text-sm font-medium ">Total Days</th>
-              <th className="p-4 text-left text-sm font-medium ">Present</th>
-              <th className="p-4 text-left text-sm font-medium ">Absent</th>
-              <th className="p-4 text-left text-sm font-medium ">Attendance %</th>
+              <th className="px-4 py-3 text-center">#</th>
+              <th className="px-4 py-3 text-center">Name</th>
+              <th className="px-4 py-3 text-center">Roll Number</th>
+              <th className="px-4 py-3 text-center">Total Days</th>
+              <th className="px-4 py-3 text-center">Present</th>
+              <th className="px-4 py-3 text-center">Absent</th>
+              <th className="px-4 py-3 text-center">Attendance %</th>
             </tr>
           </thead>
 
@@ -52,20 +52,20 @@ const OrgAttendancePage: React.FC = () => {
                   key={user.id}
                   className="border-b transition-all"
                 >
-                  <td className="p-4 text-sm ">{index + 1}</td>
-                  <td className="p-4 text-sm font-medium ">{user.name}</td>
-                  <td className="p-4 text-sm ">{user.rollNumber}</td>
-                  <td className="p-4 text-sm ">{user.totalDays}</td>
-                  <td className="p-4 text-sm text-green-400 font-semibold">{user.present}</td>
-                  <td className="p-4 text-sm text-red-400 font-semibold">{user.absent}</td>
-                  <td className="p-4 text-sm">
+                  <td className="px-4 py-3 text-center">{index + 1}</td>
+                  <td className="px-4 py-3 text-center">{user.name}</td>
+                  <td className="px-4 py-3 text-center">{user.rollNumber}</td>
+                  <td className="px-4 py-3 text-center">{user.totalDays}</td>
+                  <td className="px-4 py-3 text-center">{user.present}</td>
+                  <td className="px-4 py-3 text-center">{user.absent}</td>
+                  <td className="px-4 py-3 text-center">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      className={`px-3 py-1 rounded-full text-xs font-semibold  ${
                         user.percentPresent >= 75
-                          ? "bg-green-500/20 text-green-300"
+                          ? "bg-green-200 text-green-700"
                           : user.percentPresent >= 50
-                          ? "bg-yellow-500/20 text-yellow-300"
-                          : "bg-red-500/20 text-red-300"
+                          ? "bg-yellow-200 text-yellow-700"
+                          : "bg-red-200 text-red-700"
                       }`}
                     >
                       {user.percentPresent}%
